@@ -6,6 +6,7 @@ max_line_length = false
 exclude_files = {
   ".luarocks",
   ".install",
+  "tests/vendor",
 }
 
 -- Hook callbacks get (self, data); self is often unused.
