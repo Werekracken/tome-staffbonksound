@@ -54,6 +54,8 @@ Each world loads the objects without and with the addon, and the tests compare t
 
 **Read the game's files, don't start the game.** ToME's archives (`.team`, `.teae`) are zip files. `tests/support/gamecode.lua` reads single files from them with Windows' own `tar`, and can compile individual ToME functions to run in a test. No game code is copied into this repo.
 
+**Fail quickly, and say what broke.** LuaUnit's own text checks, such as `assertStrContains`, put the whole text in the message, and can take minutes to report a failure in a large file. Checks on ToME's text use `gamecode.assertHas` instead, which names only the missing part.
+
 ## Decisions
 
 | Decision | Why |
@@ -66,8 +68,8 @@ Each world loads the objects without and with the addon, and the tests compare t
 
 ## Adding a test
 
-1. Add it to `tests/cases/staff_sound.lua`, and it runs in both suites. For something ToME's files must contain, add to `tests/cases/game_assumptions.lua`. Put a new test file in `tests/cases`, say at the top which suites it runs in, and add it to them in `tests/run.lua`.
+1. Add it to `tests/cases/staff_sound.lua`, and it runs in both suites. For something ToME's files must contain, add to `tests/cases/game_assumptions.lua` and check it with `gamecode.assertHas`. Put a new test file in `tests/cases`, say at the top which suites it runs in, and add it to them in `tests/run.lua`.
 2. If it needs a new stub, keep it to a few lines, and use ToME's real function in `real`.
-3. **Break the addon on purpose and check that the test fails.** For a bug fix, check that it fails without the fix.
+3. **Break the addon on purpose and check that the test fails** quickly, with a message that says what broke. For a bug fix, check that it fails without the fix.
 
 If an integration test fails after a ToME update and the unit tests still pass, ToME has changed something the addon or the `real` world relies on. Fix the addon or the stub, update `simple` to match, then playtest.
