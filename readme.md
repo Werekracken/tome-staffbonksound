@@ -1,6 +1,7 @@
 # Staff Bonk Sound
 
 - [Staff Bonk Sound](#staff-bonk-sound)
+  - [Testing](#testing)
   - [Changelog](#changelog)
 
 ---
@@ -8,6 +9,10 @@
 This addon for [Tales of Maj'Eyal](https://te4.org/) adds a wooden bonk sound to melee hits when using a staff. That's all this addon does. Really, that's it. It's dumb.
 
 [Download](https://te4.org/games/addons/tome/staffbonksound)
+
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
 
 ## Changelog
 
